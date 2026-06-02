@@ -1,0 +1,280 @@
+<!--🏗️ A Estrutura da Fábrica (HTML)
+As primeiras linhas preparam o terreno para construir a fábrica.-->
+<!DOCTYPE html><!--Avisa o navegador:
+ "Ei, computador! O que vem a seguir é um código de site moderno!"-->
+<html lang="pt-BR"><!--Esse site vai falar em Português do Brasil-->
+<head><!--Abre a caixa  de ferramentas secreta do site.
+    O usuário não vê o que esta aqui dentro, mas é importante
+    para o site funcionar.-->
+    <meta charset="UTF-8"><!--Essa regra ensina o computador a ler letras com 
+    acentos, como á, ç, é, ó. sem bugar.-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--Faz o site caber bonitinho e não ficar espremido se for aberto em
+    um celular.-->
+    <title>Fábrica de Elementos</title><!--É o nome que vai aparecer
+    la en cima, na aba do navegador.-->
+
+    <!--O Pintor da Fábrica (CSS)-->
+    <!--Aqui dentro do <style>, nós definimos as cores e os tamanhos das coisas.
+        É a parte que deixa o site bonito.-->
+
+    <style>/*Começa a sessão de decoração*/
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }/*Diz que todas as letras do site vão usar a fonte Arial e deixa
+        um espaço de 20 passos(pixels) nas bordas para as coisas não
+        ficarem grudadas na tela.*/
+
+
+        input {
+            margin: 5px 0;
+            padding: 5px;
+        }/*As caixinhas de texto(onde a gente digita)vão ter uma folga de 5
+        pixels em cima e embaixo, e um espaço confortável para o 
+        texto dentro delas.*/
+
+        button {
+            padding: 5px 10px;
+            margin-top: 5px;
+            cursor: pointer;
+        }/*Os botões ganham um tamnaho legal e, quando você passa o mouse neles,
+        a setinha vira aquela mãozinha de clicar.*/
+
+        #resultado {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px dashed #ccc;
+            min-height: 50px;
+        }/*A caixinha onde o nosso Lego pronto vai apraecer gnha uma borda
+        cinza pontilhada(igual a um recorte de tesoura)e nunca vai ficar menor que
+        50 pixels de altura.*/
+    </style><!--Fecha a sessão de decoração-->
+</head><!--Fecha a caixa de ferramentas secreta.-->
+
+<!--As salas da fábrica(O corpo do site)
+Agora entramos no body, que é tudo o que realmente aparece na tela
+para as pessoas usarem.-->
+
+<body><!--Abre a parte visível do site-->
+
+    <h1>🏭 Fábrica de Elementos</h1><!--Um títulão bem grande com um emoji
+    de fábrica. Título ptincipal da página.-->
+
+    <section id="fase1"><!--Abre a sala 1 da nossa fábrica.
+        É aqui que começamos o brinquedo.-->
+        <b>Qual elemento deseja criar?</b><!--Um texto em 
+        negrito fazendo uma pergunta.-->
+        <input id="tag" placeholder="Ex: div, p, button"><!--UMa 
+        caixinha para digitação. O placeholder é aquele
+        texto cinza que some quando você começa a digitar.-->
+        <button id="criar">Criar</button><!--O botão mágico que dá a ordem
+        de começar a fabricação.-->
+    </section><!--Fecha a sala 1.-->
+
+    <section id="fase2" style="display: none;"><!--Abre a sala 2. O truque aqui é o 
+        display: none;, que significa "fique invisivel por enquanto".
+        Ela só aparece depois que o brinquedo for criado.-->
+
+<!--🛠️ Dentro da Sala 2 (Customização do LEGO)-->
+
+        <h3>Adicionar Propriedade</h3><!--Um título médio.
+        Propriedades sçao como "funções especiais" do meu LEGO(ex:colocar um link)-->
+
+        <b>Nome da propriedade:</b>
+        <input id="propriedade" placeholder="Ex: class, href">
+        <!--Pergunta e caixinha para o nome da função.-->
+        <br>
+        <!--Pula uma linha na tela(como o botão Enter do teclado)-->
+        <b>Valor da propriedade:</b>
+        <input id="valorPropriedade">
+        <!--Pergunta e caixinha para o valor dessa função -->
+
+        <button id="btnPropriedade">
+            Aplicar Propriedade
+        </button>
+        <!--Botão para confirmar a função especial.-->
+        <hr><!--Desenha uma linha reta na tela para separa os assuntos.-->
+
+        <h3>Adicionar Estilo</h3><!--Título para a parte das cores e
+        tamanhos.-->
+
+        <b>Nome do estilo:</b>
+        <input id="estilo" placeholder="Ex: color, backgroundColor">
+        
+        <br>
+
+        <b>Valor do estilo:</b>
+        <input id="valorEstilo" placeholder="Ex: red, blue, 20px">
+
+        <button id="btnEstilo">
+            Aplicar Estilo
+        </button>
+
+        <hr>
+
+        <h3>Adicionar Conteúdo</h3>
+
+        <input id="conteudo" placeholder="Digite um texto">
+
+        <button id="btnConteudo">
+            Aplicar Conteúdo
+        </button>
+
+        <hr>
+
+        <button id="finalizar">
+            Finalizar
+        </button>
+
+    </section>
+
+    <main id="resultado"><!--É a caixa onde o elemento montado vai aparecer.-->
+        <h3>Resultado:</h3>
+    </main>
+
+<!--JavaScript (O Robô da Fábrica)
+
+Agora vem a parte mais importante.
+
+O JavaScript é o funcionário que trabalha na fábrica.-->
+
+    <script>
+
+        // Pegando elementos da página
+        const fase1 = document.getElementById('fase1');
+        /*Robô, encontre a sala chamada fase 1.*/
+        const fase2 = document.getElementById('fase2');
+        /*Robô, encontre a sala chamada fase 2.*/
+        const resultado = document.getElementById('resultado');
+        /*Robô, encontre a caixa de resultado.*/
+        const btnCriar = document.getElementById('criar');
+        const btnPropriedade = document.getElementById('btnPropriedade');
+        const btnEstilo = document.getElementById('btnEstilo');
+        const btnConteudo = document.getElementById('btnConteudo');
+        const btnFinalizar = document.getElementById('finalizar');
+        /*Mesma ideia para os botões: O robô guarda o endereço de cada botão.*/
+
+        // Variável para guardar o elemento criado
+        let elementoCriado = null;
+        /*Null, ainda não existe nenhum brinquedo.*/
+
+        // Criar elemento
+        btnCriar.addEventListener('click', () => {
+/*Fique ouvindo o botão criar.
+Quando ele for clicado: Execute tudo que esta dentro.*/
+            const tagNome =
+                document.getElementById('tag').value.trim();
+            /*Usuário digitou div. Então: tagNome="div"*/
+            if (tagNome === '') {/*O usuário deixou vazio? Se sim:*/
+
+                alert('Digite o nome de uma tag!');
+                return;/*Mostra um aviso.*/
+            }
+
+            try {
+
+                elementoCriado =
+                    document.createElement(tagNome);
+
+                elementoCriado.innerText =
+                    `[Novo ${tagNome}]`;
+
+                resultado.appendChild(elementoCriado);
+
+                fase1.style.display = 'none';
+                fase2.style.display = 'block';
+
+            } catch (erro) {
+
+                alert('Tag inválida!');
+
+            }
+
+        });
+
+        // Aplicar propriedade
+        btnPropriedade.addEventListener('click', () => {
+
+            const propriedade =
+                document.getElementById('propriedade').value.trim();
+
+            const valor =
+                document.getElementById('valorPropriedade').value.trim();
+
+            if (elementoCriado && propriedade && valor) {
+
+                elementoCriado.setAttribute(
+                    propriedade,
+                    valor
+                );
+
+                alert(
+                    `Propriedade ${propriedade}="${valor}" aplicada!`
+                );
+
+            }
+
+        });
+
+        // Aplicar estilo
+        btnEstilo.addEventListener('click', () => {
+
+            const estilo =
+                document.getElementById('estilo').value.trim();
+
+            const valor =
+                document.getElementById('valorEstilo').value.trim();
+
+            if (elementoCriado && estilo && valor) {
+
+                elementoCriado.style[estilo] = valor;
+
+                alert(
+                    `Estilo ${estilo}: ${valor} aplicado!`
+                );
+
+            }
+
+        });
+
+        // Aplicar conteúdo
+        btnConteudo.addEventListener('click', () => {
+
+            const texto =
+                document.getElementById('conteudo').value;
+
+            if (elementoCriado) {
+
+                elementoCriado.innerText = texto;
+
+                alert('Conteúdo aplicado!');
+
+            }
+
+        });
+
+        // Finalizar
+        btnFinalizar.addEventListener('click', () => {
+
+            alert('Elemento finalizado!');
+
+            fase1.style.display = 'block';
+            fase2.style.display = 'none';
+
+            document.getElementById('tag').value = '';
+            document.getElementById('propriedade').value = '';
+            document.getElementById('valorPropriedade').value = '';
+            document.getElementById('estilo').value = '';
+            document.getElementById('valorEstilo').value = '';
+            document.getElementById('conteudo').value = '';
+
+            elementoCriado = null;
+
+        });
+
+    </script>
+<img src="img/foto.jpg" alt="">
+</body>
+</html>
